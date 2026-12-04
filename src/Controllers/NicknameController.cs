@@ -4,8 +4,8 @@ using Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Moba.Shared.MasterServerDto;
-using Moba.Shared.MasterServerDto.Nickname;
+using SharedContract.MasterServerDto;
+using SharedContract.MasterServerDto.Nickname;
 
 namespace Controllers;
 

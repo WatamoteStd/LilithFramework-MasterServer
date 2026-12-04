@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Moba.Shared.MasterServerDto;
-using Moba.Shared.MatchmakerLibs;
-using Moba.Shared.MatchmakerLibs.MatchQueue;
+using SharedContract.MasterServerDto;
+using SharedContract.MatchmakerLibs;
+using SharedContract.MatchmakerLibs.MatchQueue;
 using NATS.Client.Core;
 using NATS.Client.Serializers.Json;
 
@@ -41,19 +41,16 @@ public class MatchmakeController : ControllerBase
         }
 
            
-         var user = await _context.Users
+        var user = await _context.Users
             .AsNoTracking()
             .FirstOrDefaultAsync(p => p.Id == userId);
 
-        if (user == null)
-        {
-            return NotFound("User not found");
-        }
+        if (user == null) return NotFound("User not found");
 
         var matchmakerPacket = new EnqueuePlayerMessage(userId, user.MMR, data.Mode);
 
         await _nats.PublishAsync(
-            "matchmaking.requests", 
+            "matchmaking.queue.join", 
             matchmakerPacket,
             serializer: NatsJsonSerializer<EnqueuePlayerMessage>.Default
             );

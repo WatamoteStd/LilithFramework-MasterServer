@@ -1,5 +1,5 @@
 using Data;
-using Moba.Shared.MasterServerDto;
+using SharedContract.MasterServerDto;
 using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

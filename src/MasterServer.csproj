@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
   </PropertyGroup>
 
    <ItemGroup>
@@ -25,7 +26,7 @@
   </ItemGroup>
 
    <ItemGroup>
-     <ProjectReference Include="..\Moba.Shared\Moba.Shared.csproj" />
+     <ProjectReference Include="..\..\SharedContract\src\SharedContract.csproj" />
    </ItemGroup>
 
 </Project>

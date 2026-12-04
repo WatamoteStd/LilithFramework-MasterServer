@@ -1,6 +1,6 @@
 
 using System.Text.Json;
-using Moba.Shared.MasterServerDto;
+using SharedContract.MasterServerDto;
 
 namespace Services;
 

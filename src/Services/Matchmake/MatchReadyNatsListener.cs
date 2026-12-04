@@ -1,7 +1,7 @@
 using System.Net.Sockets;
 using Microsoft.Extensions.Caching.Memory;
-using Moba.Shared.MatchmakerLibs.MatchQueue;
-using Moba.Shared.OrchestratorData;
+using SharedContract.MatchmakerLibs.MatchQueue;
+using SharedContract.OrchestratorData;
 using NATS.Client.Core;
 using NATS.Net;
 
