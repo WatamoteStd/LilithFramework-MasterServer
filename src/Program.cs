@@ -21,6 +21,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddControllers();
 builder.Services.AddNats(configureOpts: opts => opts with
 {
+    Url = builder.Configuration["NatsSettings:Url"] ?? "nats://localhost:4222",
     SerializerRegistry = NatsJsonSerializerRegistry.Default
 });
 
@@ -53,6 +54,27 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    const int maxAttempts = 15;
+
+    for(var attempt = 1; ; attempt++)
+    {
+        try
+        {
+            db.Database.Migrate();
+            app.Logger.LogInformation("Migration applyed");
+            break;
+        }
+        catch(Exception ex) when (attempt < maxAttempts)
+        {
+            app.Logger.LogWarning(ex, "Db not ready yet. (attemps: {attempt} / {maxAttempts}), wait 2 secound..", attempt, maxAttempts);
+            await Task.Delay(TimeSpan.FromSeconds(2));
+        }
+    }
+}
 
 
 if (app.Environment.IsDevelopment())

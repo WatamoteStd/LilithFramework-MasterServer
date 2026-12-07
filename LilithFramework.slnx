@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/MasterServer/" />
+  <Folder Name="/MasterServer/src/">
+    <Project Path="src/MasterServer.csproj" />
+  </Folder>
+  <Folder Name="/Matchmaker/" />
+  <Folder Name="/Matchmaker/src/">
+    <Project Path="../Matchmaker/src/Moba.Matchmaker.csproj" />
+  </Folder>
+  <Folder Name="/Orchestrator/">
+    <Project Path="../Orchestrator/tests/tests.csproj" />
+  </Folder>
+  <Folder Name="/Orchestrator/src/">
+    <Project Path="../Orchestrator/src/InstanceOrchestrator.csproj" />
+  </Folder>
+  <Folder Name="/SharedContract/" />
+  <Folder Name="/SharedContract/src/">
+    <Project Path="../SharedContract/src/SharedContract.csproj" />
+  </Folder>
+</Solution>

@@ -482,3 +482,6 @@ $RECYCLE.BIN/
 *.swp
 .vscode/tasks.json
 .vscode/launch.json
+src/NuGet.config
+src/appsettings.Production.json
+src/appsettings.Development.json
