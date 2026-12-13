@@ -26,7 +26,7 @@
   </ItemGroup>
 
    <ItemGroup>
-     <PackageReference Include="LilithFramework.SharedContract" Version="0.0.0.1-build*" />
+     <ProjectReference Include="..\..\SharedContract\src\SharedContract.csproj" />
    </ItemGroup>
 
 </Project>
