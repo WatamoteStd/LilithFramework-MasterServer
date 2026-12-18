@@ -47,4 +47,26 @@ public class MatchController : ControllerBase
 
     }
 
+    [HttpGet("{matchId:guid}/roster")]
+    [AllowAnonymous]
+    public async Task<IActionResult> RosterMatch(Guid matchId)
+    {
+        
+        var key = _config["InternalApi:Key"];
+        var reqKey = Request.Headers["X-Internal-Key"].ToString();
+        if(reqKey is null || string.IsNullOrWhiteSpace(reqKey) || !string.Equals(key, reqKey)) return Unauthorized("Invalid internal key");
+
+        var roster = await _context.MatchParticipants
+            .AsNoTracking()
+            .Where(p => p.MatchId == matchId)
+            .OrderBy(p => p.Slot)
+            .Select(p => new { p.UserId, p.Slot, p.Team, p.Nickname })
+            .ToListAsync();
+
+        if(roster.Count == 0) return NotFound("Match is not created yet. Try again later.");
+
+        return Ok(roster);
+
+    }
+
 }
