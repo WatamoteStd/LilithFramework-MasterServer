@@ -28,6 +28,7 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddHostedService<MatchReadyNatsListener>();
+builder.Services.AddHostedService<MatchCreatedNatsListener>();
 
 builder.Services.AddSingleton<FactService>();
 
