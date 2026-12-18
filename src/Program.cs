@@ -6,7 +6,6 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using NATS.Client.Hosting;
 using Services.Matchmake;
-using Microsoft.Extensions.Options;
 using NATS.Client.Serializers.Json;
 using Services;
 
@@ -86,6 +85,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/", () => "Master Server is running!");
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
 app.MapControllers();
 
 app.Run();
